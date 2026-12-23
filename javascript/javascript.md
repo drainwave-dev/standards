@@ -152,7 +152,7 @@ The only `as` casts in a repo are the brand casts inside value objects' parse fu
 
 ## UI
 
-DDD practitioners keep the same line in the browser: the UI is an adapter, so business rules stay out of components and pages. The rest of this section is widely accepted front-end practice, following [WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/), [Core Web Vitals](https://web.dev/articles/vitals) and [OWASP's XSS prevention guide](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html), and covers what back-end developers most often miss.
+DDD practitioners keep the same line in the browser: the UI is an adapter, so business rules stay out of components and pages. The rest of this section is widely accepted front-end practice (sources at the end of the section), chosen for what back-end developers most often miss.
 
 **Shape**
 - **Pages and components only render and forward intent.** No business rules, no `fetch`, no storage in them. They get a view model and call handlers.
@@ -160,6 +160,13 @@ DDD practitioners keep the same line in the browser: the UI is an adapter, so bu
 - **State changes are pure and one-way:** `update(state, event)` returns new state; the shell does the I/O (fetch, timers, storage) and re-renders. No component mutates shared state.
 - **API calls go through the client** built on `contract/`, and responses are parsed into value objects before the core sees them.
 - **Organize by feature** (`board/`, `sessions/`), with imports between features going one way through each feature's exported entry.
+
+**Usability (Nielsen Norman heuristics, GOV.UK design principles)**
+- **Start with what the user needs to do and do less:** each screen answers one question or does one job; leave out what doesn't serve it.
+- **Always show what's going on:** progress for anything that takes more than about a second, and the result of every action.
+- **The user's words, not the system's:** labels and messages in plain language, no internal codes or jargon on screen.
+- **Prevent errors, then make recovery easy:** confirm or offer undo for destructive actions; an error message says what went wrong and how to fix it, next to where it happened.
+- **Show options rather than make people remember them**, and keep the same thing looking and behaving the same everywhere (consistent, not uniform).
 
 **Every state, real content**
 - **Every view designs and tests all its states:** loading, empty, error, offline or stale, and partly loaded. A failure says what happened and how to retry; stale data says how old it is.
@@ -196,6 +203,8 @@ DDD practitioners keep the same line in the browser: the UI is an adapter, so bu
 - Core logic and view models are tested without a browser.
 - Components are tested by what the user sees and does (roles, labels, text), not by their internals.
 - A few end-to-end checks of the main paths, an automated accessibility check (axe) in CI, and a small set of screenshot comparisons to catch visual breaks.
+
+**Sources:** [WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/), [Core Web Vitals](https://web.dev/articles/vitals), [OWASP XSS prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html), [Nielsen Norman's 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/), [GOV.UK design principles](https://www.gov.uk/guidance/government-design-principles), [USWDS design principles](https://designsystem.digital.gov/design-principles/).
 
 ## Testing
 
