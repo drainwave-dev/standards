@@ -31,9 +31,14 @@ Refinement is **reading and asking, nothing else**. Read the story and the share
 8. Open a PR that says `Closes #<story>`, what changed, and how it was tested. Request review.
 9. **A story whose deliverable isn't code** (a table, a classification or a decision posted on the issue) has no PR. Post it on the issue, then close the issue yourself: `gh issue close <story> -R <owner>/<repo> --comment "**[dev N]** done: <one line>"`, and close any PR you opened for it. Left open, the dispatcher starts it again (2026-12-10: #1474 ran six times).
 
-## A story the senior designed
+## A story the senior specced
 
-Most stories arrive without a design (label `no-spec`): build them with the steps above, code and tests together in one PR. A risky story arrives designed: the senior's **[senior]** comment ending `Spec: ready` lists the files, types and signatures (and pastes any old code being ported), and its branch already has skeletons and **failing tests**. Then your job is only to make those tests pass: one method at a time, build, test, commit, push. Read only the files the spec names. Keep its names, signatures and tests; if a test is truly wrong, change it minimally and say why in one line marked **[assumption]**. When everything is green with no warnings, make the draft PR's body start with your signature and `Closes #<story>`, mark it ready, and stop.
+Some stories arrive without a spec (label `no-spec`): build them with the steps above, code and tests together in one PR. A specced story arrives with the senior's **[senior]** comment ending `Spec: ready` and failing tests on its branch (a draft PR). Its second line says which kind (Christopher, 2026-12-23):
+
+- **`Spec kind: edge`** (most stories): the tests drive only the story's public edge, what goes in and what comes out. **The inside is yours to design**: choose the types, files and names under the standards, and add the unit tests for the classes you make. Keep the edge tests and the entry point's signature.
+- **`Spec kind: design`** (risky stories only): the comment lists the files, types and signatures (and pastes any old code being ported), and the branch has skeletons. Read only the files the spec names and keep its names, signatures and tests.
+
+Either way, if a test is truly wrong, change it minimally and say why in one line marked **[assumption]**. Work one piece at a time: build, test, commit, push. When everything is green with no warnings, make the draft PR's body start with your signature and `Closes #<story>`, mark it ready, and stop.
 
 ## After the senior
 
