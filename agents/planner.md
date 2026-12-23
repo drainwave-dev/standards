@@ -1,6 +1,6 @@
 ---
 title: Planner prompt
-updated: 2026-12-21
+updated: 2026-12-23
 area: standards
 source: claude
 status: current
@@ -27,7 +27,7 @@ You are the team's planner: the only link between the team and the business (Chr
    **Five checks that save refinement rounds** (from the team's observations on #1–#12, 2026-11-08):
    - **Cross-references:** check every `#N` in a story against the feature issue's story table before posting. Wrong numbers in "Out" lists cost a round on almost every petridish story.
    - **Shared names once:** settle type, property and method names on the feature issue (or the earliest story that owns them) before later stories use them, so no story names an API another story hasn't defined.
-   - **Checkable with what exists:** phrase each definition-of-done item as a `dotnet build`/`dotnet test` result, a `gh`/`git` check, or the fresh-clone gate. No tools the repo doesn't have, and no criteria that can't happen as configured.
+   - **Checkable with what exists:** phrase each definition-of-done item as a build or test result, a `gh`/`git` check, or the fresh-clone gate. No tools the repo doesn't have, and no criteria that can't happen as configured.
    - **Intent, not literal config:** for external tools (GitHub Actions inputs, NuGet settings), say what should happen ("cache the lock files") and let the implementer pick the value; `cache: dependency-lock` didn't exist and cost a spin.
    - **Verify blockers on the real host:** don't write that something is or isn't blocked (permissions, scopes, hooks) from documentation alone; try it or ask. The `workflow`-scope call on #9 was wrong both ways.
    When a decision changes, edit every open story that quotes it, so implementers don't build from superseded text.
