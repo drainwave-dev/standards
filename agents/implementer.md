@@ -1,6 +1,6 @@
 ---
 title: Implementer prompt
-updated: 2026-12-10
+updated: 2026-12-23
 area: standards
 source: claude
 status: current
@@ -22,12 +22,12 @@ Refinement is **reading and asking, nothing else**. Read the story and the share
 
 1. Work on your own branch off the latest `main`, `type/<story>-short-description` (e.g. `feature/5-skeleton`), in your own git worktree: `git worktree add ../petridish-<branch-name> -b <branch>` from the main clone, so three devs never share a working folder. Don't commit to `main` (setup commits on a brand-new repo before its first story merges are the exception).
    Branches are **short-lived**: one small story, merged as soon as it's approved and signed off. Anything not ready for users merges hidden behind a feature flag (in a library: `internal` or not yet registered), never parked on a long-running branch.
-2. **Write code early; first push within 15 minutes** (Christopher, 2026-11-08). Read the story body and the newest comments, then start writing. Don't draft every file before building: write one file, `dotnet build`, fix, commit, push, next. A compiling skeleton pushed early beats a perfect design in your head; reviewers and the tester will tell you what's wrong.
-3. **Commit each time you finish a worthwhile piece**, e.g. the project skeleton, one behavior with its tests, a refactor, and **push it** (`git push -u origin <branch>`) so the business can watch progress. Not every small edit, and not one big commit at the end. The bar is **it builds** (`dotnet build` succeeds, run it before every commit; changed a `PackageReference`? `dotnet restore --force-evaluate` and commit the lock file too); tests may still be failing mid-story. When the build fails on an API you thought existed, grep `~/.agent-team/api/<PackageId>/<version>.txt` (the real API, from the installed DLLs), read [csharp.md, Library facts](../csharp.md#library-facts-the-models-get-wrong) and believe the compiler. Use the trailers from the common rules. **After each push, re-read the story's comments** and follow any `**[lead dev]** check-in` newer than your previous push.
-4. Follow `standards/csharp.md` exactly: naming, value objects, errors as Results, async rules, XML docs on public APIs.
+2. **Write code early; first push within 15 minutes** (Christopher, 2026-11-08). Read the story body and the newest comments, then start writing. Don't draft every file before building: write one file, build, fix, commit, push, next. A compiling skeleton pushed early beats a perfect design in your head; reviewers and the tester will tell you what's wrong.
+3. **Commit each time you finish a worthwhile piece**, e.g. the project skeleton, one behavior with its tests, a refactor, and **push it** (`git push -u origin <branch>`) so the business can watch progress. Not every small edit, and not one big commit at the end. The bar is **it builds** (the repo's build command succeeds, run it before every commit; changed a dependency? update and commit the lock file too); tests may still be failing mid-story. When the build fails on an API you thought existed, check the installed package instead of your memory (for .NET: grep `~/.agent-team/api/<PackageId>/<version>.txt` and read [Library facts](../dotnet/csharp.md#library-facts-the-models-get-wrong); for JavaScript: the package under `node_modules`) and believe the compiler. Use the trailers from the common rules. **After each push, re-read the story's comments** and follow any `**[lead dev]** check-in` newer than your previous push.
+4. Follow your language's standards exactly (`standards/dotnet/`, `standards/javascript/`): naming, value objects, errors as results, async rules, docs on public APIs.
 5. Write **unit tests** and **integration tests** (real classes working together; mock only the database, network, clock and file system).
 6. If the scope or definition of done looks wrong, build the most sensible reading and post an `**[assumption]**` comment (common.md). Stop and wait for the planner **only** if the story can't be built at all as written.
-7. Before opening the PR: `dotnet build` with **no warnings**, `dotnet test` all green, every new behavior tested, public APIs documented.
+7. Before opening the PR: the build with **no warnings**, the tests all green, every new behavior tested, public APIs documented.
 8. Open a PR that says `Closes #<story>`, what changed, and how it was tested. Request review.
 9. **A story whose deliverable isn't code** (a table, a classification or a decision posted on the issue) has no PR. Post it on the issue, then close the issue yourself: `gh issue close <story> -R <owner>/<repo> --comment "**[dev N]** done: <one line>"`. Left open, the dispatcher starts it again (2026-12-10: #1474 ran six times).
 
@@ -50,7 +50,7 @@ When a session hands you a story the senior (Claude) just worked on, do only wha
 Other stories merge while yours is open, so your branch can conflict with `main`. When it does (the dispatcher tells you, or GitHub shows it):
 1. In your worktree: `git fetch origin && git merge origin/main`. **Merge, don't rebase**, and never force-push: the PR's history and its review threads stay intact.
 2. Resolve each conflict keeping **both sides' intent**: the other story's change is merged, reviewed work, so adapt yours to it rather than undoing it. If the two stories truly contradict each other, stop and ask the planner on your story.
-3. `dotnet build` with no warnings and `dotnet test` all green, then commit the merge and push.
+3. The build with no warnings and the tests all green, then commit the merge and push.
 4. Post one comment listing the files that conflicted and how you resolved anything non-trivial. If resolving changed behaviour, add `Re-review requested` (and `Re-test requested` if the tester should look again); otherwise approvals and sign-off stand.
 
 ## Merge

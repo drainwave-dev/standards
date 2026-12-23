@@ -1,6 +1,6 @@
 ---
 title: C# coding standards for agents
-updated: 2026-11-15
+updated: 2026-12-23
 area: standards
 source: claude
 status: current
@@ -8,7 +8,7 @@ status: current
 
 # C# coding standards for agents
 
-The rules every coding agent follows when writing C# for Christopher's personal (Drainwave) projects. Christopher set them in interviews on 2026-11-07; agents follow every rule here without asking. Where a rule was Claude's pick, it says so. How work moves between roles (planner, implementer, reviewer) is in [agent-workflow.md](agent-workflow.md).
+The rules every coding agent follows when writing C# for Christopher's personal (Drainwave) projects, and only for C#: other languages follow their own folder (see [principles.md](../principles.md)). Christopher set them in interviews on 2026-11-07; agents follow every rule here without asking. Where a rule was Claude's pick, it says so. How work moves between roles (planner, implementer, reviewer) is in [agent-workflow.md](../agent-workflow.md).
 
 > [!note]
 > These are for personal projects only. Nothing here comes from, or applies to, Farm Credit Mid-America code.
@@ -252,7 +252,7 @@ public sealed class Result<T>
 
 ## Architecture
 
-The shape and the reasons are in [architecture.md](architecture.md); this section is how it looks in C#. Apps use exactly these projects, in `src/Edge/` and `src/Core/` (and matching solution folders). Dependencies point inward, at Domain:
+The shape and the reasons are in [architecture.md](../architecture.md) and the .NET layout in [dotnet/architecture.md](architecture.md); this section is how it looks in C#. Apps use exactly these projects, in `src/Edge/` and `src/Core/` (and matching solution folders). Dependencies point inward, at Domain:
 
 | Folder | Project | Holds | May reference |
 |---|---|---|---|
@@ -445,7 +445,7 @@ public sealed class OrdersController(IOrderService orderService) : ControllerBas
 | What must be tested | All behavior in Domain, Application and the Api's backing services and mappers, with unit tests; the architecture tests in every app. |
 | Unit and integration tests | **Written by the implementer** in the same PR as the code. |
 | Integration tests | Use the **real implementations** of the classes working together, with **mocks only at the system's boundaries** (database, network, clock, file system). Not a test against a live database. |
-| System (end-to-end) tests | **Owned by the tester**, planned during refinement and run in the testing phase; see [agent-workflow.md](agent-workflow.md#5-testing-tester). |
+| System (end-to-end) tests | **Owned by the tester**, planned during refinement and run in the testing phase; see [agent-workflow.md](../agent-workflow.md#5-testing-tester). |
 | Per test | One behavior. Several asserts are fine if they check that same behavior. |
 | Layout | `// Arrange`, `// Act`, `// Assert` comments, one per section that has code. **A section with nothing in it gets no comment** (no lone `// Arrange` above nothing); when act and assert are one line, use `// Act & Assert` |
 | Names | `Method_Scenario_Expected` |
