@@ -157,6 +157,11 @@ DDD practitioners keep the same line in the browser: the UI is an adapter, so bu
 - **API calls go through the client** built on `contract/`, and responses are parsed into value objects before the core sees them.
 - **Never put untrusted text into `innerHTML`** or a template without escaping; use `textContent` and DOM APIs. Set a Content-Security-Policy that forbids inline script.
 - **Semantic HTML first**, labels on every control, keyboard reachable, contrast meeting WCAG AA. Colors, spacing and type sizes are design tokens (CSS custom properties), not literals scattered through the CSS.
+- **Every view has its loading, empty and error states**, designed and tested, not only the happy one. A failed fetch shows what happened and how to retry; stale data says how old it is.
+- **Mobile first and responsive**: works from a 360 px wide phone up, with fluid layouts and no horizontal scrolling; touch targets at least 44 px.
+- **Performance budget**: the first view usable in under 2 seconds on a mid-range phone, under about 100 KB of JavaScript (compressed) unless the PR says why, images sized and lazy-loaded, no layout shift when data arrives. *Claude's pick for the numbers.*
+- **Browser support**: the last two versions of the major evergreen browsers (Safari on iOS included). Use only platform features they all ship; no polyfills by default.
+- **Respect user settings**: `prefers-color-scheme`, `prefers-reduced-motion` and the browser's text size.
 - **Organize by feature** (`board/`, `sessions/`), with imports between features going one way through each feature's exported entry.
 
 ## Testing
