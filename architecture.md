@@ -1,6 +1,6 @@
 ---
 title: Architecture standards
-updated: 2026-12-03
+updated: 2026-12-23
 area: standards
 source: claude
 status: current
@@ -9,6 +9,9 @@ status: current
 # Architecture standards
 
 How every Drainwave app is shaped, whatever the language or kind of app. Christopher set these on 2026-11-12 and 2026-11-13, from how he builds .NET APIs. **The layout below is required as written, folders and project names included, not just its spirit**; where a rule was Claude's pick, it says so. The C# details (project names, mappers, controllers, DI, tests) are in [csharp.md](csharp.md#architecture).
+
+> [!note]
+> **Which parts apply where** (Christopher, 2026-12-23): the principles and Intent over letter apply to every app. The layout, project names and architecture tests below are for .NET repos; JavaScript repos follow the shape in [javascript.md](javascript.md).
 
 **The rule underneath everything:** the core doesn't know how it's reached, and the edge doesn't know how the core works.
 
