@@ -1,6 +1,6 @@
 ---
 title: Agent role prompts
-updated: 2026-11-07
+updated: 2026-12-23
 area: standards
 machines: [mithril]
 source: claude
@@ -18,6 +18,7 @@ The system prompt for each role on the agent dev team, written from [agent-workf
 | Reviewer | [reviewer.md](reviewer.md) | off | no |
 | Tester (QA) | [tester.md](tester.md) | on | system tests only |
 | Lead dev | [lead-dev.md](lead-dev.md) | on | no (check-ins only) |
+| Delivery Lead | [delivery-lead.md](delivery-lead.md) | on (cloud only) | no (calls as data only) |
 
 Every prompt starts with [common.md](common.md), the rules all roles share (forge as the only channel, no context across roles, commit identity, observations). The deploy step glues common.md onto the front of each role.
 
