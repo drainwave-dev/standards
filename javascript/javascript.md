@@ -152,57 +152,17 @@ The only `as` casts in a repo are the brand casts inside value objects' parse fu
 
 ## UI
 
-DDD practitioners keep the same line in the browser: the UI is an adapter, so business rules stay out of components and pages. The rest of this section is widely accepted front-end practice (sources at the end of the section), chosen for what back-end developers most often miss.
+The UI is an adapter, as DDD practitioners keep it: business rules stay out of components and pages. Beyond that, a few principles that matter most, from well-regarded sources (listed below) for depth.
 
-**Shape**
-- **Pages and components only render and forward intent.** No business rules, no `fetch`, no storage in them. They get a view model and call handlers.
-- **View models are pure functions in the core** (`toBoardView(state)`), producing exactly what is shown: formatted text, flags, order. Tested without a DOM.
-- **State changes are pure and one-way:** `update(state, event)` returns new state; the shell does the I/O (fetch, timers, storage) and re-renders. No component mutates shared state.
-- **API calls go through the client** built on `contract/`, and responses are parsed into value objects before the core sees them.
-- **Organize by feature** (`board/`, `sessions/`), with imports between features going one way through each feature's exported entry.
-
-**Usability (Nielsen Norman heuristics, GOV.UK design principles)**
-- **Start with what the user needs to do and do less:** each screen answers one question or does one job; leave out what doesn't serve it.
-- **Always show what's going on:** progress for anything that takes more than about a second, and the result of every action.
-- **The user's words, not the system's:** labels and messages in plain language, no internal codes or jargon on screen.
-- **Prevent errors, then make recovery easy:** confirm or offer undo for destructive actions; an error message says what went wrong and how to fix it, next to where it happened.
-- **Show options rather than make people remember them**, and keep the same thing looking and behaving the same everywhere (consistent, not uniform).
-
-**Every state, real content**
-- **Every view designs and tests all its states:** loading, empty, error, offline or stale, and partly loaded. A failure says what happened and how to retry; stale data says how old it is.
-- **Real content breaks layouts, so test with it:** long names and titles, missing fields, large numbers, many items, other languages. Text wraps or truncates on purpose, never overflows.
-- **Times and numbers in the viewer's own time zone and locale**, formatted with `Intl`. Relative times ("5 minutes ago") keep updating and show the exact time on hover or focus.
-
-**Accessibility (WCAG 2.2 AA, required)**
-- **Native HTML elements first** (`button`, `a`, `label`, `nav`, headings in order); ARIA only where no element fits.
-- **Everything works with the keyboard alone**, with a visible focus indicator that is never hidden behind other content.
-- **Contrast at least 4.5:1 for text and 3:1 for large text and controls; color never the only signal.**
-- **Every control and image has a text name** a screen reader can read; status changes are announced (`aria-live`).
-- **Targets at least 24 by 24 CSS pixels** (44 for primary touch actions, *Claude's pick*).
-
-**Screens and user settings**
-- **Mobile first and responsive:** works from a 320 px wide screen up with no horizontal scrolling, and at 200% zoom and larger browser text.
-- **Respect the user's settings:** `prefers-color-scheme` (light and dark), `prefers-reduced-motion`, and the browser's text size (sizes in `rem`).
-- **Design tokens:** colors, spacing, type sizes, radii and shadows are CSS custom properties defined once; no hand-tuned values scattered through the CSS.
-- **Browser support:** the last two versions of the major evergreen browsers, Safari on iOS included. Platform features they all ship; no polyfills by default.
-
-**Speed people can feel (Core Web Vitals "good" at the 75th percentile on mobile)**
-- **Largest Contentful Paint 2.5 s or less, Interaction to Next Paint 200 ms or less, Cumulative Layout Shift 0.1 or less.**
-- Reserve space for content that arrives later (images with dimensions, placeholders), so nothing jumps.
-- A JavaScript budget of about 100 KB compressed per page unless the PR says why; images sized and lazy-loaded below the fold. *Claude's pick for the budget.*
-
-**Deploys and caching**
-- **Asset file names carry a content hash** (`app.3f9c2b.js`) and are cached for a long time; the HTML that names them is never cached long. Users never run a mix of old and new code.
-
-**Security (OWASP)**
-- **Untrusted text goes into the page only through safe sinks** (`textContent`, attribute setters, escaping templates). Never `innerHTML`, `outerHTML`, `insertAdjacentHTML` or `document.write` with outside data; HTML that must come from outside is sanitized first.
-- **A Content-Security-Policy** that forbids inline script and `eval`, as a second layer behind safe sinks, not instead of them.
-- Never put secrets or tokens in front-end code or `localStorage`.
-
-**UI tests**
-- Core logic and view models are tested without a browser.
-- Components are tested by what the user sees and does (roles, labels, text), not by their internals.
-- A few end-to-end checks of the main paths, an automated accessibility check (axe) in CI, and a small set of screenshot comparisons to catch visual breaks.
+- **Components render and forward intent, nothing more.** View models are pure functions in the core (`toBoardView(state)`), state changes are pure and one-way (`update(state, event)`), and the shell does the I/O. API data goes through the client and is parsed before the core sees it.
+- **Start with what the user needs, and do less.** Each screen does one job, in the user's words, and always shows what's going on.
+- **Design every state:** loading, empty, error, stale and partly loaded, with real content (long names, many items). An error says what went wrong and how to fix it; destructive actions can be undone or are confirmed.
+- **Accessible by default (WCAG 2.2 AA):** native HTML elements, full keyboard use with visible focus, enough contrast, a text name for every control.
+- **Every screen and setting:** mobile first, usable at 200% zoom, honoring light and dark mode and reduced motion. Times and numbers in the viewer's own locale and time zone.
+- **Consistent through design tokens:** colors, spacing and type defined once as CSS custom properties.
+- **Fast where people feel it:** Core Web Vitals "good" (LCP 2.5 s, INP 200 ms, CLS 0.1); reserve space so nothing jumps; hashed asset names so a deploy never mixes old and new code.
+- **Untrusted text only through safe sinks** (`textContent`, never `innerHTML` with outside data), plus a Content-Security-Policy as a second layer; no secrets in front-end code.
+- **Test what the user sees and does**, not component internals, with an automated accessibility check in CI.
 
 **Sources:** [WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/), [Core Web Vitals](https://web.dev/articles/vitals), [OWASP XSS prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html), [Nielsen Norman's 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/), [GOV.UK design principles](https://www.gov.uk/guidance/government-design-principles), [USWDS design principles](https://designsystem.digital.gov/design-principles/).
 
