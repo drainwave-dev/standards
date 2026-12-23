@@ -24,7 +24,7 @@ Every app has an **Edge** (how the outside world reaches it) and a **Core** (wha
 | **Domain** (Core) | The model, value objects, business rules, and **all orchestration**. Defines interfaces (ports) for what it needs from outside. Each business area is a folder inside it | nothing |
 | **Application** (Core) | Implements Domain's ports: persistence, files, email, outside systems. Exposes only a registration hook. One part per provider when there is more than one | Domain |
 
-The concrete layout, with folder and project names, is set per language and is required as written: [dotnet/architecture.md](dotnet/architecture.md) (.NET projects), [javascript/javascript.md](javascript/javascript.md#shape) (JavaScript folders).
+The concrete layout, with folder and project names, is set per language and is required as written: [dotnet/architecture.md](dotnet/architecture.md) (.NET projects), [javascript/javascript.md](javascript/javascript.md#shape) (TypeScript and Node folders).
 
 ## Principles
 
@@ -62,7 +62,7 @@ Circumventions found in TheConn (C#, 2026-11-15/16), each banned with its reason
 
 **Exceptions need a written justification.** An agent never introduces one on its own judgment. A legitimate exception is a suppression or comment with a `Justification` naming the reason and the issue where it was approved, and the reviewer checks it.
 
-**Enforcement, in order of trust:** the language's analyzers or lint rules that flag these patterns at build time (Roslyn for .NET, ESLint and the type checker for JavaScript); architecture tests for dependency direction, boundaries and conventions; then an architectural review that looks specifically for circumvention, unnecessary complexity, weakened type safety and superficial compliance (see [agents/reviewer.md](agents/reviewer.md#architectural-integrity)).
+**Enforcement, in order of trust:** the language's analyzers or lint rules that flag these patterns at build time (Roslyn for .NET, ESLint and the type checker for TypeScript); architecture tests for dependency direction, boundaries and conventions; then an architectural review that looks specifically for circumvention, unnecessary complexity, weakened type safety and superficial compliance (see [agents/reviewer.md](agents/reviewer.md#architectural-integrity)).
 
 ## By kind of project
 

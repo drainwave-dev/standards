@@ -8,7 +8,7 @@ status: current
 
 # Principles for every language
 
-What Christopher's standards protect, whatever the language (Christopher, 2026-12-23: the C# rules are these ideas in C#; other languages carry the same ideas in their own idiom). Each language's file says how they look there: [.NET](dotnet/csharp.md), [JavaScript](javascript/javascript.md), [Python](python/README.md).
+What Christopher's standards protect, whatever the language (Christopher, 2026-12-23: the C# rules are these ideas in C#; other languages carry the same ideas in their own idiom). Each language's file says how they look there: [.NET](dotnet/csharp.md), [TypeScript and Node](javascript/javascript.md), [Python](python/README.md).
 
 1. **Intent over letter.** Code that meets a rule's letter while defeating its intent is a violation, even when everything builds and passes ([architecture.md](architecture.md#intent-over-letter-christopher-2026-12-03)).
 2. **The core doesn't know how it's reached; the edge doesn't know how the core works.** Edge and Core, dependencies pointing inward, enforced by a test ([architecture.md](architecture.md)).

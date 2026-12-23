@@ -10,7 +10,7 @@ Christopher Ortega's coding standards and agent role prompts for his personal (D
 - [business-questions.md](business-questions.md): how agents ask Christopher a question
 - [agents/](agents/README.md): role prompts (common, planner, implementer, reviewer, tester, lead dev)
 - [dotnet/](dotnet/csharp.md): C# coding standards and the .NET project layout
-- [javascript/](javascript/javascript.md): JavaScript and Node standards, UI included
+- [javascript/](javascript/javascript.md): TypeScript and Node standards (JavaScript world), UI included
 - [python/](python/README.md): not set yet
 
 Only Christopher and the apps he has approved push here. Every change gets reviewed before the team uses it (theconn #1664).
