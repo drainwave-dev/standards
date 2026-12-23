@@ -12,7 +12,7 @@ How work moves through Drainwave code repos, defined as **roles, phases and the 
 
 ## The business and the team
 
-**Christopher is the business**: he decides what gets built and why, and approves changes to how the team works. Being the business isn't a team role, but **Christopher can step into any team role whenever he wants** (planner, implementer, reviewer, lead reviewer, tester), and **may override any rule in these standards**, whether or not he's in a role. When he does, the affected agent notes the override on the issue or PR, so the record (and the next retrospective) shows what was skipped and why. **The planner is the team's link to him**, like a business analyst: it turns what the business wants into stories, takes the team's questions to the business when it can't answer them itself, and brings back decisions. Other roles don't go around the planner to the business.
+**Christopher is the business**: he decides what gets built and why, and approves changes to how the team works. Being the business isn't a team role, but **Christopher can step into any team role whenever he wants** (planner, implementer, reviewer, lead reviewer, tester), and **may override any rule in these standards**, whether or not he's in a role. When he does, the affected agent notes the override on the issue or PR, so the record (and the next retrospective) shows what was skipped and why. **The planner is the team's link to him**, like a business analyst: it turns what the business wants into stories, takes the team's questions to the business when it can't answer them itself, and brings back decisions. Other roles don't go around the planner to the business. The one exception is the **Delivery Lead**, which may ask him directly about a tradeoff *between* features (Christopher, 2026-12-23: "I want to know what it's doing"), in the same [question format](business-questions.md).
 
 ## Roles
 
@@ -23,6 +23,7 @@ How work moves through Drainwave code repos, defined as **roles, phases and the 
 | **Reviewer** | Code review against the story and the standards. Has the final word in disputes. | The other devs (peer review); the planner when a second reviewer is missing |
 | **Lead reviewer** | A reviewer whose single approval is enough. | Christopher when he chooses to review; can be handed to a strong model |
 | **Tester** | **Keeps everyone focused on the story's definition of done**, which it helps refine. Verifies it, does exploratory and edge-case testing, owns **system (end-to-end) tests**, signs off before merge. | Any actor other than the story's implementer |
+| **Delivery Lead** | **The order of work across features** (Christopher, 2026-12-23). Decides which feature's work gets the next free seat when seats are short, holds or releases a chain, clears a blocker whose cause is gone, resequences stories that keep colliding on the same files, and asks the business when a tradeoff is its call. Writes each call with a reason; the conn carries them out. Never changes the business's priorities, files stories, writes code or comments on the forge. See [The Delivery Lead](#the-delivery-lead). | A higher-powered model, on the senior's cloud routing; it skips a run rather than fall back to a local model |
 
 **Everyone owns quality.** No role hands quality off to another; the tester's job is to make sure no one loses sight of what "done" means for the story.
 
@@ -202,6 +203,24 @@ What it starts, per story:
 - **Senior escalation** (row above): automatic, measured in the ledger (`escalate`), off with `seniorAfter: 0` in `config.json`, skipped if Claude Code isn't installed on Mithril.
 - **WIP titles:** the dispatcher's WIP-save draft PR is titled `WIP: …`; once the PR leaves draft the dispatcher drops the prefix, so it never reaches main's history (#42 and #45 merged as `WIP: …`, 2026-11-10/11).
 - **Throughput** every 10 min to Amon Hen (merges per day, hours from first dev start to merge, check-ins, restarts, senior sessions, outside commits).
+
+## The Delivery Lead
+
+Christopher, 2026-12-23: many conn problems came from **mechanical rules where a tradeoff needed judgment** (a feature showed blocked for ten hours after its cause closed because only its resting planner could clear it; 18 stories waited for 4 seats ranked only by age; one PR conflicted four times on the same line and nobody changed the order). The Delivery Lead makes those calls; the conn keeps doing the mechanics.
+
+| | Planner | Delivery Lead | Conn |
+|---|---|---|---|
+| Scope | one feature (objective) | across features | everything, mechanically |
+| Decides | the stories, their scope, order and dependencies inside its feature; releases; retrospectives and process changes (system refiner) | the order across features when seats are short, holds and releases, clearing a stale blocker on any objective, resequencing colliding stories | seats, caps, merges, the board, holds' expiry |
+| Writes | stories and comments on the forge, the objective's facts | calls as data, each with a one-line reason; nothing on the forge | the board, labels, sessions |
+| Asks the business | questions inside its feature | tradeoffs between features | never |
+
+- **Where its job ends and the planner's begins:** if a call needs a new story, a changed scope or a new dependency line, it's the planner's; the Delivery Lead holds the work and says why, and the planner acts on its next run. A blocker the Delivery Lead clears is one whose cause is visibly gone (the story it names closed, the PR it names merged); it never clears a business decision.
+- **Priorities are the business's.** It orders work *within* them; the conn enforces that a lower-priority story never takes a seat ahead of a higher one, whatever the ranking says.
+- **Every call has an end.** A hold ends when the story it waits on merges or closes, or after at most 24 hours; the next run decides again.
+- **Seen, but sparing** (Christopher, 2026-12-23: "only when something is good for me to know"): a line goes to the conn's "what happened" panel when the order across features changed, a chain was held or released, a blocker was cleared, stories were resequenced, it needs him, or a run was skipped. A run that changes nothing posts nothing.
+- **It runs** about hourly and when something calls for it (a story a blocker names closes, many stories wait for seats, the same change conflicts twice), one run at a time, inside the cloud caps. Off, or with no cloud provider free, the conn's own rules run as before.
+- Its prompt: [agents/delivery-lead.md](agents/delivery-lead.md).
 
 ## Rules between roles
 
