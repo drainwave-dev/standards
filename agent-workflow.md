@@ -132,6 +132,7 @@ flowchart TD
 ### 6. Merge (implementer)
 
 - The implementer merges when **all** of these hold: approvals in, every review comment addressed, tester sign-off given, CI green (enforced by the ruleset once the repo has CI). Then it deletes the branch. No other role merges.
+- **Whoever closes a story cleans up after it** (Christopher, 2026-12-23). Once a story is closed out (merged, done on the issue, or dropped), no PR for it stays open unless it's kept on purpose: label it `keep` with one line saying what it's for. The conn closes any other open PR on a closed story at its next tick, with a comment naming the story; an agent that closes a story itself closes its own other PRs for it first.
 
 ### 7. Release (planner)
 
@@ -169,6 +170,7 @@ What it reads, so agents must keep writing exactly this:
 | `needs-business` label: the team leaves the story and its PR alone. For questions only Christopher can answer | planner, senior, Christopher; the dispatcher only after the senior's sessions are used up, and it retries its own flag (below). Never the lead dev |
 | `assumption` label: a reversible call was made and recorded; non-blocking, for Christopher's review | anyone; Christopher removes it once reviewed |
 | `one-approval` label on a PR or its story: one approval is enough whatever its size | Christopher |
+| `keep` label on a PR: stays open after its story closes (with a one-line reason why) | anyone |
 
 What it starts, per story:
 
