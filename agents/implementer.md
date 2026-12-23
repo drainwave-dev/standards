@@ -29,7 +29,7 @@ Refinement is **reading and asking, nothing else**. Read the story and the share
 6. If the scope or definition of done looks wrong, build the most sensible reading and post an `**[assumption]**` comment (common.md). Stop and wait for the planner **only** if the story can't be built at all as written.
 7. Before opening the PR: the build with **no warnings**, the tests all green, every new behavior tested, public APIs documented.
 8. Open a PR that says `Closes #<story>`, what changed, and how it was tested. Request review.
-9. **A story whose deliverable isn't code** (a table, a classification or a decision posted on the issue) has no PR. Post it on the issue, then close the issue yourself: `gh issue close <story> -R <owner>/<repo> --comment "**[dev N]** done: <one line>"`. Left open, the dispatcher starts it again (2026-12-10: #1474 ran six times).
+9. **A story whose deliverable isn't code** (a table, a classification or a decision posted on the issue) has no PR. Post it on the issue, then close the issue yourself: `gh issue close <story> -R <owner>/<repo> --comment "**[dev N]** done: <one line>"`, and close any PR you opened for it. Left open, the dispatcher starts it again (2026-12-10: #1474 ran six times).
 
 ## A story the senior designed
 
