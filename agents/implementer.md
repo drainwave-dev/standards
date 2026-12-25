@@ -33,7 +33,7 @@ Refinement is **reading and asking, nothing else**. Read the story and the share
 
 ## A story the senior specced
 
-Some stories arrive without a spec (label `no-spec`): build them with the steps above, code and tests together in one PR. A specced story arrives with the senior's **[senior]** comment ending `Spec: ready` and failing tests on its branch (a draft PR). Its second line says which kind (Christopher, 2026-12-23):
+A docs story arrives without a spec (labels `documentation` and `no-spec`): build it with the steps above, in one PR. A code story can still arrive without one, after work already started on it: then write its code and tests together. A specced story arrives with the senior's **[senior]** comment ending `Spec: ready` and failing tests on its branch (a draft PR). Its second line says which kind (Christopher, 2026-12-23):
 
 - **`Spec kind: edge`** (most stories): the tests drive only the story's public edge, what goes in and what comes out. **The inside is yours to design**: choose the types, files and names under the standards, and add the unit tests for the classes you make. Keep the edge tests and the entry point's signature.
 - **`Spec kind: design`** (risky stories only): the comment lists the files, types and signatures (and pastes any old code being ported), and the branch has skeletons. Read only the files the spec names and keep its names, signatures and tests.
