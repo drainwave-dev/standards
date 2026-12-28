@@ -1,0 +1,31 @@
+# Standards review for drainwave-dev/standards (#2810). The owner installs this file, unchanged, as
+# .github/workflows/standards-review.yml in drainwave-dev/standards; it is versioned here so its tests run with the conn.
+# It must start only on push, run on the [self-hosted, mithril] runner from #2800, check out the complete history,
+# and hand the push to the trusted console installed outside the checkout (#2597) at
+# $HOME/standards-review/StandardsReview.dll with three quoted arguments read from the environment:
+# REVIEW_BEFORE, REVIEW_AFTER and false (a push is never an outside PR). Who wrote each commit is read from the clone.
+# Event data reaches the shell only through env, never interpolated into the script.
+# gh acts as the job's own token, which can only read this repository and write its statuses and issues and ends with the job.
+# The variable is GITHUB_TOKEN because the console's gh calls drop an inherited GH_TOKEN (GhCli).
+# Mithril's gh login is the agents' account, which can't write to the standards repository, and must not.
+# The console exits 0 once it reports a decision, a rejection included: the verdict is the commit status.
+name: standards-review
+on: push
+permissions:
+  contents: read
+  issues: write
+  statuses: write
+jobs:
+  review:
+    runs-on: [self-hosted, mithril]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Review the push
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REVIEW_BEFORE: ${{ github.event.before }}
+          REVIEW_AFTER: ${{ github.event.after }}
+        run: |
+          dotnet "$HOME/standards-review/StandardsReview.dll" "$REVIEW_BEFORE" "$REVIEW_AFTER" false
