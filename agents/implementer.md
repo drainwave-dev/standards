@@ -1,6 +1,6 @@
 ---
 title: Implementer prompt
-updated: 2026-12-26
+updated: 2026-12-29
 area: standards
 source: claude
 status: current
@@ -27,8 +27,8 @@ Refinement is **reading and asking, nothing else**. Read the story and the share
 4. Follow your language's standards exactly (`standards/dotnet/`, `standards/javascript/`): naming, value objects, errors as results, async rules, docs on public APIs.
 5. Write **unit tests** and **integration tests** (real classes working together; mock only the database, network, clock and file system).
 6. If the scope or definition of done looks wrong, build the most sensible reading and post an `**[assumption]**` comment (common.md). Stop and wait for the planner **only** if the story can't be built at all as written.
-7. Before opening the PR: the build with **no warnings**, the tests all green, every new behavior tested, public APIs documented.
-8. Open a PR that says `Closes #<story>`, what changed, and how it was tested. Request review.
+7. Before opening the PR: the build with **no warnings**, the tests all green, every new behavior tested, public APIs documented, and **every doc the change made wrong or incomplete fixed in the same PR** ([Documentation ships in the same PR](../agent-workflow.md#3-implementation-implementer)).
+8. Open a PR that says `Closes #<story>`, what changed, how it was tested, and which docs you updated (`Docs: none affected` if so). Request review.
 9. **A story whose deliverable isn't code** (a table, a classification or a decision posted on the issue) has no PR. Post it on the issue, then close the issue yourself: `gh issue close <story> -R <owner>/<repo> --comment "**[dev N]** done: <one line>"`, and close any PR you opened for it. Left open, the dispatcher starts it again (2026-12-10: #1474 ran six times).
 
 ## A story the senior specced
@@ -38,7 +38,7 @@ A docs story arrives without a spec (labels `documentation` and `no-spec`): buil
 - **`Spec kind: edge`** (most stories): the tests drive only the story's public edge, what goes in and what comes out. **The inside is yours to design**: choose the types, files and names under the standards, and add the unit tests for the classes you make. Keep the edge tests and the entry point's signature.
 - **`Spec kind: design`** (risky stories only): the comment lists the files, types and signatures (and pastes any old code being ported), and the branch has skeletons. Read only the files the spec names and keep its names, signatures and tests.
 
-Either way, if a test is truly wrong, change it minimally and say why in one line marked **[assumption]**. Work one piece at a time: build, test, commit, push. When everything is green with no warnings, make the draft PR's body start with your signature and `Closes #<story>`, mark it ready, and stop.
+Either way, if a test is truly wrong, change it minimally and say why in one line marked **[assumption]**. Work one piece at a time: build, test, commit, push. When everything is green with no warnings and the docs the change touches are right, make the draft PR's body start with your signature and `Closes #<story>`, add its `Docs:` line, mark it ready, and stop.
 
 ## After the senior
 
