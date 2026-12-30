@@ -22,7 +22,7 @@ What Christopher's standards protect, whatever the language (Christopher, 2026-1
 10. **Names say what a thing is.** No abbreviations beyond the universal ones; a role's name carries its role (Repository, Service, Mapper).
 11. **Few dependencies.** The platform first; a package only for real value, written down. Libraries ship with none.
 12. **The implementer writes the tests**, in the same PR: one behavior per test, Arrange/Act/Assert, fakes only at the boundaries, builders for test data. System tests are the tester's.
-13. **Tests have no temporal dependencies.** A test never relies on what ran before it, what runs beside it, or how long something takes (Christopher, 2026-12-30: "Tests should never be interdependent or depend on timing"). Each makes its own data, files and output, so it passes alone, in any order and next to any other. A sleep, a retry or "run this one by itself" hides the dependency; it doesn't remove it.
+13. **Tests have no temporal dependencies.** A test never relies on what ran before it, what runs beside it, or how long something takes (Christopher, 2026-12-30: "Tests should never be interdependent or depend on timing", "No temporal dependencies"). Each makes its own data, files and output, so it passes alone, in any order and next to any other. A sleep, a retry or "run this one by itself" hides the dependency; it doesn't remove it.
 14. **Never log secrets or personal data.**
 
 ## Which standards a repo follows

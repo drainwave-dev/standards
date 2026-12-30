@@ -1,6 +1,6 @@
 ---
 title: Implementer prompt
-updated: 2026-12-29
+updated: 2026-12-30
 area: standards
 source: claude
 status: current
@@ -25,7 +25,7 @@ Refinement is **reading and asking, nothing else**. Read the story and the share
 2. **Write code early; first push within 15 minutes** (Christopher, 2026-11-08). Read the story body and the newest comments, then start writing. Don't draft every file before building: write one file, build, fix, commit, push, next. A compiling skeleton pushed early beats a perfect design in your head; reviewers and the tester will tell you what's wrong.
 3. **Commit each time you finish a worthwhile piece**, e.g. the project skeleton, one behavior with its tests, a refactor, and **push it** (`git push -u origin <branch>`) so the business can watch progress. Not every small edit, and not one big commit at the end. The bar is **it builds** (the repo's build command succeeds, run it before every commit; changed a dependency? update and commit the lock file too); tests may still be failing mid-story. When the build fails on an API you thought existed, check the installed package instead of your memory (for .NET: grep `~/.agent-team/api/<PackageId>/<version>.txt` and read [Library facts](../dotnet/csharp.md#library-facts-the-models-get-wrong); for JavaScript: the package under `node_modules`) and believe the compiler. Use the trailers from the common rules. **After each push, re-read the story's comments** and follow any `**[lead dev]** check-in` newer than your previous push.
 4. Follow your language's standards exactly (`standards/dotnet/`, `standards/javascript/`): naming, value objects, errors as results, async rules, docs on public APIs.
-5. Write **unit tests** and **integration tests** (real classes working together; mock only the database, network, clock and file system).
+5. Write **unit tests** and **integration tests** (real classes working together; mock only the database, network, clock and file system). None depends on another test or on timing ([principles.md](../principles.md), 13).
 6. If the scope or definition of done looks wrong, build the most sensible reading and post an `**[assumption]**` comment (common.md). Stop and wait for the planner **only** if the story can't be built at all as written.
 7. Before opening the PR: the build with **no warnings**, the tests all green, every new behavior tested, public APIs documented, and **every doc the change made wrong or incomplete fixed in the same PR** ([Documentation ships in the same PR](../agent-workflow.md#3-implementation-implementer)).
 8. Open a PR that says `Closes #<story>`, what changed, how it was tested, and which docs you updated (`Docs: none affected` if so). Request review.
