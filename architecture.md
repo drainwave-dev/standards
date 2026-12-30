@@ -1,6 +1,6 @@
 ---
 title: Architecture standards
-updated: 2026-12-23
+updated: 2026-12-30
 area: standards
 source: claude
 status: current
@@ -39,6 +39,20 @@ The concrete layout, with folder and project names, is set per language and is r
 9. **Outside systems stay outside.** None of a third party's types pass its adapter. Either wrap the system in its own API and call it through a client package, or give it its own contract and implement the port against that in Application.
 10. **Semantic versioning, breaking changes rare.** One build versions everything together. A breaking change bumps the major version, and older contract versions can stay published and served side by side.
 11. **Enforced by tests, not by trust.** Architecture tests fail the build when a reference or a public type breaks these rules.
+
+## Repository independence (Christopher, 2026-12-30)
+
+The same separation applies between repositories as within an app. **Depend on the contract, not on another repository or its implementation.**
+
+1. **Independent lifecycle.** Each repository builds, runs its ordinary tests, versions and releases independently, using declared tools and published dependencies. Its normal build, test and release paths must not need another application's source checkout, local paths, deployment, credentials or consumer-specific tooling. A runtime integration may require an external service, but only through its public contract.
+2. **Explicit, versioned interfaces.** Apps communicate through documented public APIs, commands, events or data schemas with defined version and compatibility rules. Consumers use supported versions and providers preserve compatibility or introduce a new contract version for breaking changes. A shared library is consumed as a versioned public package, not by reaching into a sibling checkout or importing internal source. Existing language-specific dependency restrictions still apply.
+3. **Providers are consumer-agnostic.** A provider exposes capabilities without knowing which specific products use them. Consumers may know the public contract they use, but not the provider's internals. Host/deployment configuration may name and compose concrete products; the reusable product code does not hard-code that composition.
+4. **Test ownership follows behavior.** A provider tests its public contract using controlled inputs and outputs; a consumer tests its own behavior using representative contract data or a controlled provider. UI rendering, deployment and configuration tests belong to the repo that owns them. End-to-end tests across products belong at the composition boundary, in an explicitly configured integration suite; they must not make an individual repo's ordinary tests depend on another checkout. A cross-repo objective does not change this ownership.
+5. **Documentation is not a dependency.** READMEs, examples and getting-started guides may link to or recommend companion products, including an optional integration walkthrough. The standalone getting-started path remains usable without those products. A name or link in documentation, work tracking or operator-supplied configuration is not an architectural violation; turning it into a required implementation, build or test dependency is.
+
+**Enforcement:** architecture checks and clean-checkout CI verify independent build/test paths and dependency direction; reviewers check the public contract, compatibility, test ownership and any cross-repo prerequisites. Do not enforce this by banning product names in prose or configuration; enforce the actual dependency boundary.
+
+Example: a service publishes versioned status data without knowing which dashboards read it. Its tests verify the status contract. Each dashboard tests its rendering and integration against that contract in its own repo. Its README may recommend a dashboard, but it does not require that dashboard or its rendering tools.
 
 ## Intent over letter (Christopher, 2026-12-03)
 
