@@ -1,6 +1,6 @@
 ---
 title: C# coding standards for agents
-updated: 2026-12-23
+updated: 2026-12-30
 area: standards
 source: claude
 status: current
@@ -447,6 +447,7 @@ public sealed class OrdersController(IOrderService orderService) : ControllerBas
 | Integration tests | Use the **real implementations** of the classes working together, with **mocks only at the system's boundaries** (database, network, clock, file system). Not a test against a live database. |
 | System (end-to-end) tests | **Owned by the tester**, planned during refinement and run in the testing phase; see [agent-workflow.md](../agent-workflow.md#5-testing-tester). |
 | Per test | One behavior. Several asserts are fine if they check that same behavior. |
+| Independence | **No temporal dependencies** ([principles.md](../principles.md), 13). Each test has its own temp folder, build output and state; wait on a signal or a fake clock, never `Task.Delay` or `Thread.Sleep`. `[DoNotParallelize]` isn't a fix for tests that clash. |
 | Layout | `// Arrange`, `// Act`, `// Assert` comments, one per section that has code. **A section with nothing in it gets no comment** (no lone `// Arrange` above nothing); when act and assert are one line, use `// Act & Assert` |
 | Names | `Method_Scenario_Expected` |
 | Test data | **Builders** with fluent `With...` methods and sensible defaults, for models and anything with more than a couple of fields: `new CustomerBuilder().WithEmail("a@b.com").Build()`. Simple value objects are built directly with their constructor. Builders live in the test project. |

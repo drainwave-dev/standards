@@ -1,6 +1,6 @@
 ---
 title: TypeScript and Node standards
-updated: 2026-12-23
+updated: 2026-12-30
 area: standards
 source: claude
 status: current
@@ -178,7 +178,7 @@ The UI is an adapter, as DDD practitioners keep it: business rules stay out of c
 | Per test | One behavior; several asserts are fine if they check that same behavior. |
 | Layout | `// Arrange`, `// Act`, `// Assert` comments, one per section that has code; `// Act & Assert` when they're one line. |
 | Test data | Builders with fluent `with...` methods and sensible defaults: `aStory().withTitle('x').build()`. Simple value objects are built with their constructor. Builders live in `tests/builders/`. |
-| Time | Tests never use real time: a fixed fake clock. |
+| Time | Tests never use real time: a fixed fake clock. **No temporal dependencies** ([principles.md](../principles.md), 13): no waiting with `setTimeout`, and no test that needs another to run first or not at the same time. |
 
 ## Linting and CI
 
